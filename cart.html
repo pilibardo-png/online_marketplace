@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MarketHub</div>
+            <div class="nav-links">
+                <a href="shop.html">Continue Shopping</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Your Shopping Cart</h1>
+        <br>
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pro Laptop X1</td>
+                    <td>₱60,000.00</td>
+                    <td>1</td>
+                    <td>₱60,000.00</td>
+                    <td><a href="#" style="color:red">Remove</a></td>
+                </tr>
+                <tr>
+                    <td>Noise Cancel Headset</td>
+                    <td>₱9,950.00</td>
+                    <td>1</td>
+                    <td>₱9,950.00</td>
+                    <td><a href="#" style="color:red">Remove</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <h3>Subtotal: ₱69,950.00</h3>
+            <p>Tax (12% VAT): ₱8,394.00</p>
+            <h2>Total: ₱78,344.00</h2>
+            <br>
+            <!-- Here is the fix: Link to checkout.html -->
+            <a href="checkout.html" class="btn btn-accent">Proceed to Checkout</a>
+        </div>
+    </main>
+</body>
+</html>

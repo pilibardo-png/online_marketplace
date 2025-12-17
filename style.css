@@ -1,0 +1,325 @@
+/* style.css */
+
+/* 1. GENERAL SETTINGS (Para mawala ang Times New Roman) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5; /* Light Gray Background (Like Shopee) */
+    color: #333;
+}
+
+a { text-decoration: none; }
+
+/* 2. HEADER / NAVIGATION BAR (Blue Color) */
+header {
+    background: linear-gradient(90deg, #004aad, #007bff); /* Professional Blue */
+    padding: 15px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    color: white;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 20px;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.nav-links a:hover { opacity: 1; text-decoration: underline; }
+
+.btn-login {
+    background: rgba(255,255,255,0.2);
+    padding: 8px 15px;
+    border-radius: 4px;
+}
+
+/* 3. LAYOUT CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* 4. HERO SECTION (Yung malaking banner) */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* 5. BUTTONS (Orange CTA) */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn-accent {
+    background-color: #ff9900; /* Lazada/Amazon Orange */
+    color: white;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn-accent:hover {
+    background-color: #e68a00;
+    transform: translateY(-2px);
+}
+
+/* 6. CATEGORY CARDS */
+h2 { margin-bottom: 20px; color: #333; border-left: 5px solid #004aad; padding-left: 10px; }
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.cat-card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    border: 1px solid #e0e0e0;
+}
+
+.cat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.cat-card h3 {
+    margin: 10px 0;
+    color: #004aad;
+}
+
+/* 7. IMAGES */
+img { max-width: 100%; display: block; }
+.shop-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr; /* 250px para sa sidebar, yung iba sa products */
+    gap: 30px;
+    align-items: start; /* Importante para hindi humaba ang sidebar */
+}
+
+/* Ito ang nag-aayos ng Products para maging 3 per row */
+.product-grid {
+    display: grid;
+    /* Pilitin nating maging 3 columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px;
+}
+
+/* Design ng Card */
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    transition: transform 0.2s;
+    display: flex;       /* Siguraduhin na maayos ang loob */
+    flex-direction: column;
+}
+
+.product-img {
+    width: 100%;
+    height: 200px;       /* Fixed height para pantay-pantay */
+    object-fit: cover;   /* Para hindi ma-stretch ang picture */
+}
+
+/* RESPONSIVE: Kapag maliit ang screen (Tablet/Mobile), maging 2 o 1 column lang */
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns sa tablet */
+    }
+}
+
+@media (max-width: 600px) {
+    .shop-layout {
+        grid-template-columns: 1fr; /* Mawawala ang sidebar layout sa mobile */
+    }
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 column sa mobile */
+    }
+}
+
+header {
+    background: #2C3333;  
+    padding: 15px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.btn-accent {
+    background-color: #A5C9CA; /* Muted Cyan / Greyish Blue */
+    color: #2C3333;
+    font-weight: 800;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-accent:hover {
+    background-color: #E7F6F2;
+    transform: translateY(-2px);
+}
+h2 {
+    font-size: 1.8rem;
+    color: #2C3333; /* Dark Grey */
+    margin-bottom: 25px;
+    border-left: 5px solid #A5C9CA; /* Muted Cyan (Match sa button mo) */
+    padding-left: 15px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+/* AESTHETIC CARDS DESIGN */
+
+.category-grid, .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px; /* Mas maluwag na space */
+    margin-bottom: 50px;
+}
+
+/* Common style para sa Category at Product Cards */
+.cat-card, .product-card {
+    background: #ffffff;
+    border-radius: 20px; /* Mas bilog na kanto (Modern look) */
+    border: none; /* Wala nang border line */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Sobrang soft na shadow */
+    transition: all 0.4s ease; /* Smooth animation */
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Floating Effect pag tinutok ang mouse */
+.cat-card:hover, .product-card:hover {
+    transform: translateY(-10px); /* Aangat ng konti */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); /* Mas malalim na shadow */
+}
+
+/* Specific Style para sa Category Box */
+.cat-card {
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* Tanggalin ang underline */
+    color: inherit; /* Gamitin ang kulay ng text */
+}
+
+.cat-card h3 {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: #2C3333;
+    font-weight: 700;
+}
+
+.cat-card p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+/* Product Image Style */
+.product-img {
+    width: 100%;
+    height: 250px; /* Mas mataas na picture */
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Zoom effect sa picture pag nag-hover */
+.product-card:hover .product-img {
+    transform: scale(1.05); 
+}
+
+.product-info {
+    padding: 25px;
+    text-align: left; /* Left align para neat */
+}
+
+.product-info h4 {
+    font-size: 1.1rem;
+    color: #2C3333;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.price {
+    color: #2C3333; /* Dark Grey price (Minimalist) */
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* Aesthetic Small Button */
+.btn-sm {
+    background-color: transparent;
+    color: #2C3333;
+    padding: 10px 0;
+    width: 100%;
+    border: 2px solid #2C3333; /* Outline style button */
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-align: center;
+    display: block;
+}
+
+.btn-sm:hover {
+    background-color: #2C3333;
+    color: white; /* Magiging black background pag hover */
+}

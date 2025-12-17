@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Marketplace PH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <h2>Login</h2>
+    <form id="login-form">
+        <label>Username:</label>
+        <input type="text" id="username" required placeholder="Enter username">
+        <label>Role:</label>
+        <select id="role">
+            <option value="buyer">Buyer</option>
+            <option value="seller">Seller</option>
+            <option value="admin">Admin</option>
+        </select>
+        <button type="submit">Login</button>
+    </form>
+</main>
+
+<script>
+document.getElementById("login-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value;
+    const role = document.getElementById("role").value;
+
+    localStorage.setItem("currentUser", JSON.stringify({username, role}));
+    alert(`Logged in as ${username} (${role})`);
+
+    if(role === "buyer") window.location.href = "index.html";
+    if(role === "seller") window.location.href = "sell.html";
+    if(role === "admin") window.location.href = "admin.html";
+});
+</script>
+</body>
+</html>
